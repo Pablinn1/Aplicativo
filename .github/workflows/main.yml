@@ -1,4 +1,4 @@
-name: Build Android APK Fast
+name: Build Android APK
 
 on:
   push:
@@ -13,7 +13,6 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v3
 
-    # Vamos usar Python 3.10 que costuma ser mais estável com Flet Mobile
     - name: Setup Python
       uses: actions/setup-python@v4
       with:
@@ -29,9 +28,9 @@ jobs:
         channel: 'stable'
 
     - name: Build APK
-      # Removemos o verbose para ser mais rápido e forçamos o modo não interativo
       run: |
-        flet build apk --no-android-input
+        # O comando foi simplificado na nova versão do Flet
+        flet build apk --verbose
 
     - name: Upload APK
       uses: actions/upload-artifact@v4
