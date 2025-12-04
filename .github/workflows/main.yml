@@ -1,0 +1,40 @@
+name: Build Android APK Fast
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    # Vamos usar Python 3.10 que costuma ser mais estável com Flet Mobile
+    - name: Setup Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+
+    - name: Install Flet
+      run: pip install flet
+
+    - name: Setup Flutter
+      uses: subosito/flutter-action@v2
+      with:
+        flutter-version: '3.19.0'
+        channel: 'stable'
+
+    - name: Build APK
+      # Removemos o verbose para ser mais rápido e forçamos o modo não interativo
+      run: |
+        flet build apk --no-android-input
+
+    - name: Upload APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: pedido-app-apk
+        path: build/apk/app-release.apk
